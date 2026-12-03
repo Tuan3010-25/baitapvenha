@@ -1,0 +1,61 @@
+# BTL Lập trình Web - Nghiêm Văn Tuấn - K235480106076
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: nginx_tuan
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./web1:/usr/share/nginx/html/web1:ro
+      - ./web2:/usr/share/nginx/html/web2:ro
+    depends_on:
+      - nodered
+      - phpmyadmin
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: nodered_tuan
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+    volumes:
+      - ./nodered/data:/data
+    ports:
+      - "1880:1880"
+
+  mariadb:
+    image: mariadb:11
+    container_name: mariadb_tuan
+    restart: unless-stopped
+    environment:
+      - MARIADB_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
+      - MARIADB_DATABASE=${DB_NAME}
+      - MARIADB_USER=${DB_USER}
+      - MARIADB_PASSWORD=${DB_PASSWORD}
+      - TZ=Asia/Ho_Chi_Minh
+    volumes:
+      - ./mariadb/data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin_tuan
+    restart: unless-stopped
+    environment:
+      - PMA_HOST=mariadb
+      - PMA_ABSOLUTE_URI=https://pma.tuan25tnut.id.vn/
+    depends_on:
+      - mariadb
+    ports:
+      - "8080:80"
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared_tuan
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    depends_on:
+      - nginx
