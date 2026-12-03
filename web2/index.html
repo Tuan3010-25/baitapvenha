@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website 2 - Nghiêm Văn Tuấn - K235480106076</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <h1>BÀI TẬP LỚN - LẬP TRÌNH WEB</h1>
+ <p>Bài 1 &amp; 2 · Website 2 · web2.tuan25tnut.id.vn</p>
+ <p class="info"><b>Nghiêm Văn Tuấn</b> · MSV: <b>K235480106076</b> · Lớp: ........ · Học phần: Lập trình Web</p>
+</header>
+<main>
+ <section class="card">
+  <h2>Danh sách sinh viên (API Node-RED)</h2>
+  <div class="bar">
+   <label>Số tiền tối thiểu: <input type="number" id="min" value="0" min="0"></label>
+   <button id="btn">Gọi API</button>
+   <code>GET /api/tacke</code>
+  </div>
+  <p id="status">Đang tải...</p>
+  <table id="tbl" hidden>
+   <thead><tr><th>#</th><th>Họ tên</th><th>Số tiền</th></tr></thead>
+   <tbody></tbody>
+  </table>
+  <div id="sum" class="sum" hidden></div>
+  <details><summary>Xem JSON thô</summary><pre id="raw"></pre></details>
+ </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

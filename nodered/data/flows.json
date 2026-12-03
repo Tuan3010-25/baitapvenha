@@ -1,0 +1,57 @@
+[
+  {
+    "id": "tab_btl",
+    "type": "tab",
+    "label": "BTL_Tuan_K235480106076",
+    "disabled": false,
+    "info": "API tacke - Nghiêm Văn Tuấn"
+  },
+  {
+    "id": "n_in",
+    "type": "http in",
+    "z": "tab_btl",
+    "name": "GET /api/tacke",
+    "url": "/api/tacke",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "n_fn"
+      ]
+    ]
+  },
+  {
+    "id": "n_fn",
+    "type": "function",
+    "z": "tab_btl",
+    "name": "Xử lý danh sách SV",
+    "func": "// Thuật toán: đọc ?min=, kiểm tra đầu vào, lọc, sắp xếp giảm dần,\n// rồi thống kê tổng, trung bình và người có money cao nhất.\nconst all = [\n  {name: \"Nghiêm Văn Tuấn\", money: 500},\n  {name: \"Cốp\", money: 123},\n  {name: \"David\", money: 456},\n  {name: \"Linh\", money: 789},\n  {name: \"Minh\", money: 320}\n];\n\nmsg.headers = {\"Content-Type\": \"application/json; charset=utf-8\"};\n\n// 1. Đọc tham số min (mặc định 0 = lấy tất cả)\nconst q = (msg.req && msg.req.query) || {};\nconst min = (q.min === undefined || q.min === \"\") ? 0 : Number(q.min);\n\n// 2. Kiểm tra đầu vào\nif (isNaN(min)) {\n  msg.statusCode = 400;\n  msg.payload = {ok: 0, msg: \"Tham số min phải là một số\"};\n  return msg;\n}\n\n// 3. Lọc rồi sắp xếp giảm dần theo money\nconst dssv = all.filter(s => s.money >= min).sort((a, b) => b.money - a.money);\n\n// 4. Thống kê\nconst tong = dssv.reduce((t, s) => t + s.money, 0);\n\n// 5. Trả kết quả\nmsg.statusCode = 200;\nmsg.payload = {\n  ok: 1,\n  msg: \"thành công\",\n  dssv: dssv,\n  tong: tong,\n  trungbinh: dssv.length ? Math.round(tong / dssv.length) : 0,\n  caonhat: dssv.length ? dssv[0].name : null\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 100,
+    "wires": [
+      [
+        "n_out"
+      ]
+    ]
+  },
+  {
+    "id": "n_out",
+    "type": "http response",
+    "z": "tab_btl",
+    "name": "",
+    "statusCode": "",
+    "headers": {},
+    "x": 610,
+    "y": 100,
+    "wires": []
+  }
+]
